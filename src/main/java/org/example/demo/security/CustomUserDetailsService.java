@@ -35,6 +35,6 @@ public class CustomUserDetailsService implements UserDetailsService {
         {
             grantedAuthorities.add(new SimpleGrantedAuthority(role.getName().name()));
         }
-        return new CustomUserDetails(email,user.getPassword(),grantedAuthorities);//יוצר משתמש עבור האבטחה
+        return new CustomUserDetails(user.getId(),email,user.getPassword(),grantedAuthorities);//יוצר משתמש עבור האבטחה
     }
 }

@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -24,7 +25,7 @@ import org.example.demo.security.jwt.AuthTokenFilter;
 import java.util.List;
 
 @Configuration
-@EnableWebSecurity
+@EnableMethodSecurity
 public class WebSecurityConfig {
 
     @Qualifier("customUserDetailsService")
@@ -75,11 +76,19 @@ public class WebSecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth ->
                                 auth.requestMatchers("/h2-console/**").permitAll()
-                                        .requestMatchers("/api/**/**").permitAll()
-//                                        .requestMatchers("/api/user/get").hasRole("ADMIN")
-//                                        .requestMatchers("/api/recipes/**").permitAll()
+                                        .requestMatchers("/api/thoughts/**").permitAll()
+                                        .requestMatchers("/api/ages/**").permitAll()
+                                        .requestMatchers("/api/users/sign**").permitAll()
+                                        .requestMatchers("/api/likes/add**").permitAll()
+                                        .requestMatchers("/api/users/**").permitAll()
+                                        .requestMatchers("/api/users/get").hasRole("ADMIN")
                                         .requestMatchers("/error").permitAll()
-                                        .anyRequest().permitAll()
+                                        .requestMatchers("/api/responses/**").permitAll()
+                                        .requestMatchers("/api/categories/**").permitAll()
+                                        .requestMatchers("/api/thoughts/uploadThought").permitAll()
+                                       // .anyRequest().permitAll()
+                                        .anyRequest().authenticated()
+
                 );
 
         http .exceptionHandling(exception -> exception.authenticationEntryPoint(unauthorizedHandler));

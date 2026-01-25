@@ -1,5 +1,6 @@
 package org.example.demo.Model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -12,7 +13,7 @@ public class Role {
 
     @Enumerated(EnumType.STRING)
     private ERole name;
-
+    @JsonIgnore
     @ManyToMany(mappedBy = "roles")
     private List<Users> usersList;
 

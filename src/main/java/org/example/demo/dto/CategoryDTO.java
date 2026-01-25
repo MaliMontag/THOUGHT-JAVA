@@ -1,10 +1,15 @@
 package org.example.demo.dto;
 
+import org.example.demo.Model.Thought;
+
+import java.util.List;
+
 public class CategoryDTO {
     private long id;
     private String categoryName;
     private String iconPath;
     private String icon;
+    private List<Thought> thoughtsList;
 
     public long getId() {
         return id;
@@ -36,5 +41,13 @@ public class CategoryDTO {
 
     public void setIcon(String icon) {
         this.icon = icon;
+    }
+
+    public List<Thought> getThoughtsList() {
+        return thoughtsList;
+    }
+
+    public void setThoughtsList(List<Thought> thoughtsList) {
+        this.thoughtsList = thoughtsList;
     }
 }

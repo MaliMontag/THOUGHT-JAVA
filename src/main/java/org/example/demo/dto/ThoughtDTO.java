@@ -2,6 +2,7 @@ package org.example.demo.dto;
 
 
 import org.example.demo.Model.Age;
+import org.example.demo.Model.Likes;
 import org.example.demo.Model.Response;
 
 import java.time.LocalDate;
@@ -19,6 +20,7 @@ public class ThoughtDTO {
     private UsersDTO userDTO;
     private CategoryDTO categoryDTO;
     private Age age;
+    private List<Likes> likesList;
 
 
     public long getId() {
@@ -95,6 +97,14 @@ public class ThoughtDTO {
 
     public void setAge(Age age) {
         this.age = age;
+    }
+
+    public List<Likes> getLikesList() {
+        return likesList;
+    }
+
+    public void setLikesList(List<Likes> likesList) {
+        this.likesList = likesList;
     }
 }
 

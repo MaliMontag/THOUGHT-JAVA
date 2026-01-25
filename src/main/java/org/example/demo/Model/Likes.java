@@ -20,14 +20,19 @@ public class Likes {
     //בנאי מלא
 
 
-    public Likes(Users user, Thought thought, long id) {
-        this.user = user;
-        this.thought = thought;
-        this.id = id;
-    }
+//    public Likes(Users user, Thought thought, long id) {
+//        this.user = user;
+//        this.thought = thought;
+//        this.id = id;
+//    }
 
     //בנאי ריק
     public Likes() {
+    }
+
+    public Likes(Users user, Thought thought) {
+        this.user=user;
+        this.thought=thought;
     }
 
 

@@ -1,5 +1,11 @@
 package org.example.demo.dto;
 
+import org.example.demo.Model.Likes;
+import org.example.demo.Model.Response;
+import org.example.demo.Model.Thought;
+
+import java.util.List;
+
 public class UsersDTO {
     private long id;
     private String userName;
@@ -7,6 +13,12 @@ public class UsersDTO {
     private String email;
     private String imagePath;
     private String image;
+    private int points;
+
+
+    private List<Thought> thoughtsList;
+    private List<Response> responsesList;
+    private List<Likes> likesList;
 
     public long getId() {
         return id;
@@ -54,5 +66,37 @@ public class UsersDTO {
 
     public void setImage(String image) {
         this.image = image;
+    }
+
+    public int getPoints() {
+        return points;
+    }
+
+    public void setPoints(int points) {
+        this.points = points;
+    }
+
+    public List<Thought> getThoughtsList() {
+        return thoughtsList;
+    }
+
+    public void setThoughtsList(List<Thought> thoughtsList) {
+        this.thoughtsList = thoughtsList;
+    }
+
+    public List<Response> getResponsesList() {
+        return responsesList;
+    }
+
+    public void setResponsesList(List<Response> responsesList) {
+        this.responsesList = responsesList;
+    }
+
+    public List<Likes> getLikesList() {
+        return likesList;
+    }
+
+    public void setLikesList(List<Likes> likesList) {
+        this.likesList = likesList;
     }
 }

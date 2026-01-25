@@ -1,6 +1,9 @@
 package org.example.demo.Model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -10,19 +13,25 @@ public class Thought {
     @Id
     @GeneratedValue
     private long id;
+    @NotBlank(message = "הגיג חייב להכיל כותרת")
     private String title;
     private String imagePath;
+    @NotBlank(message = "הגיג חייב להכיל תיאור")
     private String desc;
     private LocalDate date;
     @ManyToOne
     private Users user;
+    @NotNull(message = "יש לבחור קטגוריה")
     @ManyToOne
     private Category category;
+    @NotNull(message = "יש לבחור טווח גילאים")
     @ManyToOne
     private Age age;
-    @OneToMany(mappedBy = "thought")
+    @OneToMany(mappedBy = "thought", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
     private List<Response> responseList;
-    @OneToMany(mappedBy = "thought")
+    @OneToMany(mappedBy = "thought", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
     private List<Likes> likesList;
 
     //בנאי מלא

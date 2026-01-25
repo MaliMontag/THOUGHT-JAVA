@@ -1,5 +1,6 @@
 package org.example.demo.Model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -11,6 +12,7 @@ public class Age {
     private long id;
     private String ageName;
     @OneToMany(mappedBy = "age")
+    @JsonIgnore
     private List<Thought> thoughtList;
 
     //בנאי מלא

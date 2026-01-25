@@ -20,6 +20,10 @@ public interface UsersMapper {
         userDTO.setUserName(user.getUserName());
         userDTO.setPassword(user.getPassword());
         userDTO.setEmail(user.getEmail());
+        userDTO.setPoints(user.getPoints());
+        userDTO.setThoughtsList(user.getThoughtsList());
+        userDTO.setResponsesList(user.getResponsesList());
+        userDTO.setLikesList(user.getLikesList());
     if(user.getImagePath()!=null)
         userDTO.setImage(ImageUtils.getImage(user.getImagePath()));
         return userDTO;

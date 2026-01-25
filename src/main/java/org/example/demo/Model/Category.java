@@ -1,5 +1,6 @@
 package org.example.demo.Model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -16,6 +17,7 @@ public class Category {
     private String categoryName;
     private String iconPath;
     @OneToMany(mappedBy = "category")
+    @JsonIgnore
     private List<Thought> thoughtsList;
 
     //בנאי מלא

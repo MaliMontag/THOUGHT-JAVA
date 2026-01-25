@@ -16,6 +16,8 @@ public interface CategoryMapper {
         CategoryDTO categoryDTO = new CategoryDTO();
         categoryDTO.setId(category.getId());
         categoryDTO.setCategoryName(category.getCategoryName());
+        categoryDTO.setThoughtsList(category.getThoughtsList());
+        if (category.getIconPath()!=null)
         categoryDTO.setIcon(ImageUtils.getImage(category.getIconPath()));
 
         return categoryDTO;

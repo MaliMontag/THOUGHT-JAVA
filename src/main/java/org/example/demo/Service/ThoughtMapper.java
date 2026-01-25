@@ -26,7 +26,8 @@ public interface ThoughtMapper {
         thoughtDTO.setCategoryDTO(INSTENCEcategory.categoryToDTO(thought.getCategory()));
         thoughtDTO.setUserDTO(INSTENCEuser.userToDTO(thought.getUser()));
         thoughtDTO.setAge(thought.getAge());
-
+        thoughtDTO.setResponseList(thought.getResponseList());
+        thoughtDTO.setLikesList(thought.getLikesList());
         if (thought.getImagePath() != null)
             thoughtDTO.setImage(ImageUtils.getImage(thought.getImagePath()));
 
